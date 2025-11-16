@@ -1,0 +1,47 @@
+:root {
+  --bg-0: #070707;
+  --bg-1: #0d0d0d;
+  --bg-2: #111111;
+  --ink: #f6f6f6;
+  --accent: #ffec3d;
+  --accent-2: #ff6b00;
+  --fx-cyan: #78f7ff;
+}
+
+html, body, #__next { height: 100%; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #f3f3f3;
+  overflow-x: hidden;
+}
+
+/* Subtle vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(1200px 800px at 50% 55%, transparent, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0.85));
+  z-index: 1;
+}
+
+/* CRT-esque faint scanlines as a baseline */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.02),
+    rgba(255,255,255,0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: soft-light;
+  z-index: 2;
+}
